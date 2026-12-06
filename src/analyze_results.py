@@ -1,5 +1,6 @@
 r"""Analyze saved checkpoints without retraining either model.
 
+
 Run from the repository root on Windows:
     .\.venv\Scripts\python.exe src\analyze_results.py
 
@@ -8,8 +9,10 @@ Also inserts a concise, rerunnable results section into README.md.
 The official test split is used only for *descriptive* analysis, not model tuning.
 """
 
+
 import csv
 from pathlib import Path
+
 
 import matplotlib
 matplotlib.use("Agg")
@@ -20,6 +23,7 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precisio
 from torch.utils.data import DataLoader
 from torchvision import transforms
 from torchvision.datasets import OxfordIIITPet
+
 
 from dataloaders import MEAN, STD
 from models import build_mobilenet
@@ -293,6 +297,7 @@ def main():
     print("DONE: results/confusion_matrices.png")
     print("DONE: results/class_analysis.md")
     print("DONE: README.md updated with class-wise analysis")
+
 
 
 if __name__ == "__main__":
