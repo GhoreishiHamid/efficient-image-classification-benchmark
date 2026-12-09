@@ -1,16 +1,23 @@
 # Efficient Image Classification: Accuracy vs. Inference Speed
 A reproducible, CPU-based **transfer learning benchmark** comparing MobileNetV3-Small and ResNet18 on the **Oxford-IIIT Pet** image classification dataset. The project examines the trade-off between predictive accuracy, inference latency, and model storage size.
 
+
 > **Study scope:** This repository contains an original single-epoch pilot and a follow-up multi-seed CPU benchmark. Results are descriptive, hardware-dependent, and not a general architecture ranking.
+
 
 ## Research question
 
+
 How does a lightweight convolutional neural network compare with a larger architecture in terms of classification accuracy, CPU inference time, and model size when both use frozen ImageNet-pretrained feature extractors?
+
 
 <!-- extended-benchmark:start -->
 
+
 ## Extended multi-seed benchmark (main follow-up)
+
 Both models were trained for **3 epochs per run** with the same train/validation split and **3 pre-specified random seeds** (`42, 123, 2026`). Checkpoints were selected using validation accuracy only; held-out test metrics were computed afterwards. This follow-up is more informative than the original single-epoch pilot, but remains a small CPU-only benchmark.
+
 
 | Metric | MobileNetV3-Small | ResNet18 |
 |:--|--:|--:|
@@ -19,6 +26,7 @@ Both models were trained for **3 epochs per run** with the same train/validation
 | Validation accuracy, mean ± SD | 84.38 ± 1.21% | 90.26 ± 0.28% |
 | CPU latency (median of run medians) | 13.38 ms | 62.86 ms |
 | Checkpoint size (mean) | 3.75 MiB | 42.78 MiB |
+
 
 ![Extended benchmark comparison](results/extended/benchmark_comparison.png)
 
@@ -29,8 +37,10 @@ Both models were trained for **3 epochs per run** with the same train/validation
 **Interpretation:** Test-set differences describe these runs and this hardware. The original single-epoch experiment remains below for comparison; its class-wise figures refer to the earlier checkpoints, not to the new runs. The official test set was already viewed in that pilot, so it is not a fresh, previously unseen holdout for the project as a whole.
 <!-- extended-benchmark:end -->
 
+
 ## Original single-epoch pilot results
 Both models were trained for **1 epoch**, using the same 2,944-image training split and 736-image validation split, and evaluated on the separate official **3,669-image test set**.
+
 
 | Metric | MobileNetV3-Small | ResNet18 |
 | :--- | ---: | ---: |
@@ -42,11 +52,13 @@ Both models were trained for **1 epoch**, using the same 2,944-image training sp
 
 ![Comparison of test accuracy, CPU inference latency, and checkpoint size](results/model_comparison.png)
 
+
 **Initial observation:** In this run, MobileNetV3-Small had approximately **5.1x lower CPU inference latency** and a much smaller checkpoint, while ResNet18 achieved **7.11 percentage points higher test accuracy**. This illustrates an accuracy-efficiency trade-off *for this specific setup*; it does not establish a general ranking of the architectures.
 
 Detailed output: [experimental report](results/summary.md) · [CSV results](results/comparison.csv).
 
 <!-- classwise-analysis:start -->
+
 
 ## Class-wise error analysis
 The saved **single-epoch** checkpoints were evaluated again on the **same official test split** to examine class-level errors. This is descriptive analysis, **not an independent experiment or additional training**.
@@ -56,14 +68,17 @@ The saved **single-epoch** checkpoints were evaluated again on the **same offici
 | MobileNetV3-Small | 76.75% | 75.94% | 76.02% |
 | ResNet18 | 83.86% | 82.84% | 82.93% |
 
+
 ![Per-class F1 for the two models](results/classwise_f1.png)
 
 [Detailed analysis](results/class_analysis.md) · [Per-class metrics CSV](results/per_class_metrics.csv) · [Confusion matrices](results/confusion_matrices.png)
 
 To reproduce the analysis after training, run `.\.venv\Scripts\python.exe src\analyze_results.py` from the repository root. It does not retrain the models.
 
+
 **Interpretation:** Macro F1 gives equal weight to every breed; weighted F1 accounts for class support. These test-set observations must not be used to choose new hyperparameters or model variants.
 <!-- classwise-analysis:end -->
+
 
 ## Dataset and evaluation protocol
 - **Dataset:** [Oxford-IIIT Pet](https://www.robots.ox.ac.uk/~vgg/data/pets/), with 37 cat and dog breed categories.
