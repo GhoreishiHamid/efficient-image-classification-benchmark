@@ -1,6 +1,7 @@
 # Extended Benchmark Protocol
 This is a follow-up to the original single-epoch Oxford-IIIT Pet experiment.
 
+
 ## Design
 - Models: pretrained MobileNetV3-Small and ResNet18 (frozen backbones).
 - Fixed stratified training/validation indices: `splits/train_indices.json` and `splits/val_indices.json`.
@@ -11,6 +12,7 @@ This is a follow-up to the original single-epoch Oxford-IIIT Pet experiment.
 - Latency uses 5 fixed preprocessed test images, 5 warmups and 20 timed single-image forwards per image, summarized by median; excludes loading/preprocessing.
 - Results present mean ± sample SD across runs, not inferential confidence intervals.
 
+
 ## Outputs
 - `results/extended/summary_metrics.csv`: per-model descriptive aggregates.
 - `results/extended/per_run_metrics.csv`: per-model and per-seed results.
@@ -20,8 +22,10 @@ This is a follow-up to the original single-epoch Oxford-IIIT Pet experiment.
 - `results/extended/*.png`: comparisons, learning curves, per-class F1, and confusion matrices.
 - `checkpoints/extended/`: local model checkpoints; excluded from Git.
 
+
 ## Caveats
 This benchmark does not demonstrate mobile deployment or conclusively rank architectures. The official test images were already evaluated in the earlier pilot, and appear in each seed's evaluation; seed-level results are not independent datasets. The historical one-epoch scores remain in `results/` and use a different, shorter timing procedure.
+
 
 ## Repeat
 ```powershell
